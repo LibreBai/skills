@@ -5,6 +5,7 @@
 | 日期 | 版本 | 修改人 | 说明 |
 |------|------|--------|------|
 | 2026-10-21 | 1.0 | Nick | 初稿定稿：经 7 轮多代理审核，65 条修复项全部闭环 |
+| 2026-12-18 | 1.1 | Nick | 新增 CPU 架构：标准名 `cpu_arch`，枚举取值 `x86_64`/`aarch64`，禁用同义词与禁用取值同步登记 |
 
 适用：所有公共字段、业务概念命名与枚举取值必须先查本表（见 naming-standard.md NAME-01）；未收录的概念先在本表登记标准名，再写代码。
 优先级：本表为硬约束，标准名一经登记即全工程统一使用，调用方不得绕过本表另造同义名。
@@ -39,6 +40,7 @@
 | ICMP 类型 | `icmp_type` | uint8 | type |
 | ICMP 代码 | `icmp_code` | uint8 | code |
 | 设备启停动作 | `start_stop_action` | 枚举（取值见第 2 节 start/stop） | power_action、switch_action、run_action |
+| CPU 架构 | `cpu_arch` | string（取值见第 2 节 x86_64/aarch64） | arch、arch_type、architecture、platform、cpu_type |
 
 ## 2. 枚举值统一
 
@@ -52,6 +54,7 @@
 | 管理操作（增删改查/登录登出/导入导出/下发，用于操作日志与审计） | `operation_type` | `create` / `update` / `delete` / `query` / `login` / `logout` / `import` / `export` / `deploy` | add、edit、del、remove、search、sign_in、sign_out、download、upload、push |
 | 成功/失败（管理操作结果） | `operation_result` | `success` / `failure` | ok、fail、succeed、error、成功、失败 |
 | 放行/拒绝/丢弃（策略匹配执行动作） | `match_action` | `allow` / `deny` / `drop`（如有「拒绝并回包」动作，先在此登记 `reject` 再使用） | permit、forbid、accept、block |
+| CPU 架构（64 位指令集架构，取值与 `uname -m` 输出一致） | `cpu_arch` | `x86_64` / `aarch64` | amd64、x64、x86、arm64、arm |
 
 未采用 `on`/`off`：如后续确有物理开关量（如继电器输出）等场景需要，先在此登记一行将其合法化，再使用。
 
